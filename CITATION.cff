@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use Kernellum research software or artifacts, please cite this repository and the exact commit or release used."
+title: "Kernellum"
+type: software
+authors:
+  - family-names: "Dasari"
+    given-names: "Sushanth"
+repository-code: "https://github.com/sushxnthd/kernellum"
+url: "https://sushxnthd.github.io/portfolio/work/kernellum-k1/"
