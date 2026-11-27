@@ -6,6 +6,8 @@ Kernellum's research programs are Machine Reasoning, Scientific Discovery,
 AI Systems & Architecture, and Evaluation & Reliability. The accelerator work
 below is the current concrete implementation within AI Systems & Architecture.
 
+**[Portfolio case study](https://sushxnthd.github.io/portfolio/work/kernellum-k1/)** — compact proof layer for the K1 routed-search result, confirmation study, claim boundary, and next physical-validation gate.
+
 ### Scientific Discovery: choose the next experiment
 
 A new [experiment-selection component](docs/DISCOVERY_DESIGN_RESULT.md) accepts
