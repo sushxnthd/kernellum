@@ -50,7 +50,7 @@ class RejectionGateContract(unittest.TestCase):
 
     def test_constant_nonzero_effect_must_serialize_strict_json(self):
         d = A.effect_size_paired([0.1] * 5)
-        self.assertTrue(math.isfinite(d) or d is None,
+        self.assertTrue(d is None or math.isfinite(d),
                         "Undefined standardized effects need an explicit JSON-safe representation")
         json.dumps({"paired_effect_size": d}, allow_nan=False)
 
