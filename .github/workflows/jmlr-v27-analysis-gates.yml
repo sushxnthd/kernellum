@@ -1,0 +1,22 @@
+name: JMLR v27 analysis contract gates
+on:
+  push:
+    branches: [research/jmlr-v27-completion]
+    paths:
+      - 'research/jmlr_v27/analyze_preregistered.py'
+      - 'research/jmlr_v27/test_analysis_rejection_gates.py'
+      - '.github/workflows/jmlr-v27-analysis-gates.yml'
+permissions:
+  contents: read
+jobs:
+  analysis-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy
+      - run: python -m py_compile research/jmlr_v27/analyze_preregistered.py research/jmlr_v27/test_analysis_rejection_gates.py
+      - run: python -m unittest -v research/jmlr_v27/test_analysis_rejection_gates.py
