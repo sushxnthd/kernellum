@@ -1,5 +1,5 @@
 (() => {
-  const A = n => n === 1 ? "/kernellum-replacements/01-hero-v2.webp" : `/kernellum-replacements/${String(n).padStart(2, "0")}.png`;
+  const A = n => n === 1 ? "/kernellum/kernellum-replacements/01-hero-v2.webp" : `/kernellum/kernellum-replacements/${String(n).padStart(2, "0")}.png`;
 
   // Every raster/image slot on every page is assigned to the new Kernellum set.
   // No legacy Boon image, earlier Kernellum placeholder, or responsive derivative
@@ -16,15 +16,16 @@
   };
 
   function pathKey() {
-    return location.pathname.endsWith("/") ? location.pathname : location.pathname + "/";
+    const pathname = location.pathname.replace(/^\/kernellum(?=\/|$)/, "") || "/";
+    return pathname.endsWith("/") ? pathname : pathname + "/";
   }
 
 
   function prioritizeResearchNav() {
     document.querySelectorAll("header nav ul").forEach(list => {
       const items = [...list.children];
-      const research = items.find(item => item.querySelector('a[href="/research/"], a[href="/research"]'));
-      const architecture = items.find(item => item.querySelector('a[href="/architecture/"], a[href="/architecture"]'));
+      const research = items.find(item => item.querySelector('a[href="/kernellum/research/"], a[href="/kernellum/research"]'));
+      const architecture = items.find(item => item.querySelector('a[href="/kernellum/architecture/"], a[href="/kernellum/architecture"]'));
       if (research && architecture && research.nextElementSibling !== architecture) {
         list.insertBefore(research, architecture);
       }
