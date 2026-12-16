@@ -159,3 +159,13 @@ section.text-intro[data-key^="publications-"] a:focus-visible{outline:2px solid 
  header#header div.nav-bar div.expand-menu nav{max-height:calc(100svh - 85px);overflow:auto}
  section.page-header.home{min-height:510px}
 }
+
+/* Long research headings wrap inside the original disclosure rows. */
+section.expandable-blocks[data-v-47bc2831]{grid-template-columns:minmax(0,1fr)}
+section.expandable-blocks[data-v-47bc2831] ul.items li.accordion-row button.tab{grid-template-columns:minmax(0,1fr) 30px;white-space:normal;gap:1rem;width:100%}
+section.expandable-blocks[data-v-47bc2831] .headline{text-align:left;overflow-wrap:anywhere;line-height:1.22}
+@media(min-width:940px){section.expandable-blocks[data-v-47bc2831] ul.items li.accordion-row{width:max-content;max-width:min(33vw,450px)}}
+@media(max-width:939px){
+ section.expandable-blocks[data-v-47bc2831]{height:auto;min-height:100svh}
+ section.expandable-blocks[data-v-47bc2831] ul.items{min-width:0;margin-inline:0}
+}
