@@ -28,6 +28,10 @@
       if(research && !list.querySelector('[data-tools]')){
         const li=research.cloneNode(false),a=research.querySelector('a').cloneNode(false);
         li.dataset.tools='true';a.href='/kernellum/tools/';a.textContent='Tools';a.className='';a.removeAttribute('aria-current');li.append(a);list.append(li);
+        const archive=li.cloneNode(true);
+        archive.firstChild.href='/kernellum/research/archive/';
+        archive.firstChild.textContent='Archive';
+        list.append(archive);
       }
       const architecture = items.find(item => item.querySelector('a[href="/kernellum/architecture/"], a[href="/kernellum/architecture"]'));
       if (research && architecture && research.nextElementSibling !== architecture) {
@@ -39,7 +43,7 @@
   function fixKernellumLinks() {
     document.querySelectorAll("a").forEach(link => {
       const label=(link.textContent || "").replace(/\\s+/g," ").trim().toLowerCase();
-      if (label.includes("view the repository") || label.includes("research repository") || label.includes("explore the research")) {
+      if (label.includes("view the repository") || label.includes("research repository")) {
         link.href = "https://github.com/sushxnthd/kernellum";
         link.target = "_blank";
         link.rel = "noopener noreferrer";
@@ -105,4 +109,12 @@
   });
 })();
 
-;(()=>{const a=document.createElement('a');a.href='/kernellum/tools/';a.textContent='Explore tools ↗';a.style.cssText='position:fixed;bottom:18px;right:18px;z-index:50;background:#fafafa;color:#161616;border:1px solid #b9c1cb;padding:12px 18px;font:600 14px Arial;border-radius:32px;text-decoration:none;box-shadow:0 2px 18px #0002';document.body.append(a)})();
+
+document.addEventListener('click',event=>{
+  const a=event.target.closest('a[href]');
+  if(!a||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  const target=new URL(a.href,location.href);
+  if(target.origin===location.origin&&/^\/kernellum\/(?:research\/(?:tr-|evidence|archive|publications)|architecture\/comparison|tools|legal\/)/.test(target.pathname)){
+    event.preventDefault();event.stopImmediatePropagation();location.assign(target.href);
+  }
+},true);

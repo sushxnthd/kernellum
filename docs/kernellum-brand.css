@@ -140,3 +140,22 @@ section.text-intro[data-key^="publications-"] h3{font-family:"Suisse Int'l",sans
 section.text-intro[data-key^="publications-"] .col{min-width:0}
 section.text-intro[data-key^="publications-"] a:focus-visible{outline:2px solid var(--kernellum-green);outline-offset:5px}
 @media(max-width:600px){section.text-intro[data-key^="publications-"]{padding-block:2.25rem}section.text-intro[data-key="publications-heading"]{padding-top:5rem}}
+
+/* The title splitter inserts inline blocks, which otherwise inherit the line's indent twice. */
+@media(max-width:1100px){
+ section.page-header.home .content{min-width:0;grid-template-columns:minmax(0,1fr)}
+ section.page-header.home .title{min-width:0}
+ section.page-header.home .title>[data-line="1"]{text-indent:min(40vw,calc(100% - 3.97em))!important}
+ section.page-header.home .title [data-word]{text-indent:0!important}
+}
+@media(max-width:375px){
+ section.page-header.home .title{font-size:14.7vw}
+ header#header div.nav-bar a.logo,header#header div.nav-bar button.expand-btn{padding-inline:14px!important}
+ header#header div.nav-bar a.logo svg{width:8.25rem!important}
+ section.page-header:not(.home) .title{font-size:min(10vw,38px)}
+}
+@media(max-height:540px){
+ header#header{top:8px}
+ header#header div.nav-bar div.expand-menu nav{max-height:calc(100svh - 85px);overflow:auto}
+ section.page-header.home{min-height:510px}
+}
