@@ -25,6 +25,10 @@
     document.querySelectorAll("header nav ul").forEach(list => {
       const items = [...list.children];
       const research = items.find(item => item.querySelector('a[href="/kernellum/research/"], a[href="/kernellum/research"]'));
+      if(research && !list.querySelector('[data-tools]')){
+        const li=research.cloneNode(false),a=research.querySelector('a').cloneNode(false);
+        li.dataset.tools='true';a.href='/kernellum/tools/';a.textContent='Tools';a.className='';a.removeAttribute('aria-current');li.append(a);list.append(li);
+      }
       const architecture = items.find(item => item.querySelector('a[href="/kernellum/architecture/"], a[href="/kernellum/architecture"]'));
       if (research && architecture && research.nextElementSibling !== architecture) {
         list.insertBefore(research, architecture);
@@ -100,3 +104,5 @@
     attributeFilter: ["src", "srcset", "sizes"]
   });
 })();
+
+;(()=>{const a=document.createElement('a');a.href='/kernellum/tools/';a.textContent='Explore tools ↗';a.style.cssText='position:fixed;bottom:18px;right:18px;z-index:50;background:#fafafa;color:#161616;border:1px solid #b9c1cb;padding:12px 18px;font:600 14px Arial;border-radius:32px;text-decoration:none;box-shadow:0 2px 18px #0002';document.body.append(a)})();
