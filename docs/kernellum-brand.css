@@ -47,6 +47,9 @@
 
 header .logo svg{width:10rem!important;height:auto!important}
 svg[aria-label="Kernellum"]{overflow:visible}
+/* Center the lockup artwork inside its existing viewport; preserve all layout dimensions. */
+svg[aria-label="Kernellum"][viewBox="0 0 248 32"] > :is(rect,path){transform:translate(27px,0)}
+svg[aria-label="Kernellum"][viewBox="0 0 248 32"] > text{transform:translate(31px,1px)}
 svg[aria-label="Kernellum"] path{fill:var(--kernellum-green)!important}
 footer a:has(>svg[aria-label="Kernellum"]){display:block}
 footer svg[aria-label="Kernellum"]{width:100%;height:auto}
